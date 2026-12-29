@@ -13,6 +13,14 @@ Open the NPZ files with NumPy and `allow_pickle=False`. All arrays are numeric. 
 | `shift_inputs.npz`, `shift_draws.csv`, `shift_summary.csv` | Rank inputs, individual placement sets and summaries described in [SHIFT.md](../analysis/SHIFT.md) |
 | `rasterization.csv` | Three-run mean and sample SD of matched-box AP at 0.50 IoU and pooled pixel AP under each box-to-pixel rule |
 
+## Additional checks
+
+* `transitions.csv` gives 36 cells for the four window analyses. The bins use indices 1 to 3. A value of 1 in `moved` marks off-diagonal cells. Add their denominators to count reassignments.
+* `orbit_boxes.npz` holds two binary hit vectors aligned to the 704 target rows of `orbit.npz`. `endpoint_comparison.csv` pairs the window and matched-box analyses on identical orbit draws. The last three columns subtract each matched-box contrast from the window contrast. The window row is its own reference.
+* `orbit_ap.csv` records the two aggregate detector results. The candidate count precedes the F1 cutoff. TP, FP and FN are at the selected cutoff. Recall intervals use orbit draws and fixed thresholds. See [ORBIT_BOX.md](../engine/ORBIT_BOX.md).
+* `tile_counts.npz` stores the total number of annotated ships on the parent tile for each target in the same row order. `sensitivity.csv` contains the six window comparisons and checks within single- and multiple-ship subsets. Tertiles are recomputed in each subset and bootstrap replicate.
+* `boxes.npz` and `boxes.csv` contain original-split matches and estimates for all 27 fits. See [BOXES.md](../analysis/BOXES.md) for the array layout and limitations.
+
 ## Main array schema
 
 * `group`, `background_group` and `calibration_group` align to ship, held-out background and calibration windows, respectively. Calibration group codes belong to their own namespace.
