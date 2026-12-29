@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.tif
+*.tiff
+*.xml
+*.jpg
+*.png
+*.pdf
+*.log
+.venv/
+DSSDD/
+engine/*/
+plots/
+results.csv
+shift_results/
